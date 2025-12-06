@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Arvia Tecnologia | Soluções Digitais</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet"/>
+
+  <style>
+    :root {
+      --laranja: #ff6a00;
+      --laranja-escuro: #e65c00;
+      --azul-escuro: #0b1d33;
+      --azul: #123a6d;
+      --cinza: #f5f5f5;
+      --cinza-claro: #f0f2f5;
+      --branco: #ffffff;
+      --preto: #111111;
+      --verde: #28c76f;
+      --verde-escuro: #1f9b57;
+      --borda: #e0e6ed;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Inter', sans-serif;
+    }
+
+    body {
+      background: var(--branco);
+      color: var(--preto);
+      scroll-behavior: smooth;
+      padding-top: 72px; /* evita o conteúdo sob o header fixo */
+    }
+
+    /* Header */
+    header {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      background: rgba(11,29,51,0.95);
+      backdrop-filter: blur(10px);
+      z-index: 1000;
+      border-bottom: 1px solid #162a45;
+    }
+
+    .nav {
+      max-width: 1200px;
+      margin: auto;
+      padding: 14px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-weight: 800;
+      font-size: 1.3rem;
+      color: var(--laranja);
+      letter-spacing: 0.5px;
+    }
+
+    .nav a {
+      text-decoration: none;
+      margin-left: 20px;
+      font-weight: 600;
+      color: var(--branco);
+      font-size: 0.95rem;
+    }
+
+    .nav a:hover {
+      color: var(--laranja);
+    }
+
+    /* Estrutura de seções */
+    section {
+      padding: 80px 24px;
+      max-width: 1200px;
+      margin: auto;
+    }
+
+    /* Hero */
+    .hero {
+      min-height: calc(100vh - 72px);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.2rem, 5vw, 3.2rem);
+      margin-bottom: 16px;
+      color: var(--azul-escuro);
+      line-height: 1.2;
+    }
+
+    .hero p {
+      font-size: 1.1rem;
+      max-width: 680px;
+      margin-bottom: 28px;
+      color: #444;
+    }
+
+    .cta-group {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-block;
+      background: linear-gradient(135deg, var(--laranja), var(--laranja-escuro));
+      color: #fff;
+      padding: 12px 22px;
+      border-radius: 12px;
+      text-decoration: none;
+      font-weight: 700;
+      letter-spacing: 0.3px;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+    }
+
+    .btn-sec {
+      display: inline-block;
+      background: #e9eef5;
+      color: var(--azul);
+      padding: 12px 22px;
+      border-radius: 12px;
+      text-decoration: none;
+      font-weight: 700;
+      letter-spacing: 0.3px;
+      transition: background 0.2s ease, transform 0.2s ease;
+    }
+
+    .btn-sec:hover {
+      background: #d7e1ed;
+      transform: translateY(-2px);
+    }
+
+    /* Sobre e Contato em bloco escuro */
+    .sobre,
+    .contato {
+      background: var(--azul-escuro);
+      color: var(--branco);
+      border-radius: 16px;
+    }
+
+    .sobre h2,
+    .contato h2 {
+      font-size: 2rem;
+      margin-bottom: 18px;
+    }
+
+    .sobre p,
+    .contato p {
+      color: #d7e1ed;
+      max-width: 850px;
+    }
+
+    /* Serviços com cards contornados */
+    #servicos {
+      background: var(--cinza-claro);
+      border-radius: 16px;
+    }
+
+    #servicos h2 {
+      text-align: center;
+      font-size: 2rem;
+      color: var(--azul-escuro);
+      margin-bottom: 28px;
+    }
+
+    #servicos p.section-subtitle {
+      text-align: center;
+      color: #555;
+      max-width: 720px;
+      margin: 0 auto 36px auto;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 28px;
+    }
+
+    .card {
+      background: var(--branco);
+      padding: 28px 24px;
+      border-radius: 16px;
+      border: 2px solid var(--borda); /* contorno visível separando */
+      box-shadow: 0 6px 15px rgba(0,0,0,0.06);
+      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 24px rgba(0,0,0,0.10);
+      border-color: var(--laranja);
+    }
+
+    .card h3 {
+      margin-bottom: 8px;
+      color: var(--azul-escuro);
+      font-size: 1.2rem;
+    }
+
+    .card p {
+      color: #444;
+      line-height: 1.6;
+      margin-bottom: 14px;
+    }
+
+    .card .card-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 6px;
+    }
+
+    .card .mini {
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.92rem;
+    }
+
+    /* Diferenciais */
+    #diferenciais h2 {
+      font-size: 2rem;
+      color: var(--branco);
+      margin-bottom: 18px;
+    }
+
+    .diferenciais {
+      margin-top: 8px;
+    }
+
+    .diferenciais li {
+      margin-bottom: 10px;
+      list-style: none;
+      padding-left: 28px;
+      position: relative;
+      color: #d7e1ed;
+    }
+
+    .diferenciais li::before {
+      content: "✔";
+      position: absolute;
+      left: 0;
+      color: var(--verde);
+      font-weight: bold;
+    }
+
+    /* Formulário */
+    form {
+      display: grid;
+      gap: 14px;
+      max-width: 560px;
+      margin-top: 22px;
+    }
+
+    input, textarea {
+      padding: 14px;
+      border-radius: 10px;
+      border: 1px solid #9fb2c8;
+      font-size: 1rem;
+      background: rgba(255,255,255,0.1);
+      color: var(--branco);
+    }
+
+    input::placeholder, textarea::placeholder {
+      color: #c5d1df;
+    }
+
+    textarea {
+      resize: none;
+      height: 120px;
+    }
+
+    .btn-submit {
+      background: linear-gradient(135deg, var(--verde), var(--verde-escuro));
+      color: #fff;
+      padding: 12px 22px;
+      border-radius: 12px;
+      font-weight: 800;
+      letter-spacing: 0.3px;
+      border: none;
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .btn-submit:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+    }
+
+    /* Footer */
+    footer {
+      background: var(--preto);
+      color: var(--branco);
+      text-align: center;
+      padding: 28px 20px;
+      margin-top: 60px;
+    }
+
+    footer span {
+      color: var(--laranja);
+      font-weight: 800;
+    }
+
+    /* Efeito de fade */
+    .fade {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: all 0.8s ease;
+    }
+    .fade.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Acessibilidade básica de foco */
+    a:focus, button:focus, input:focus, textarea:focus {
+      outline: 2px solid var(--laranja);
+      outline-offset: 2px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header>
+    <div class="nav">
+      <div class="logo">ARVIA TECNOLOGIA</div>
+      <nav>
+        <a href="#home">Início</a>
+        <a href="#sobre">Sobre</a>
+        <a href="#servicos">Serviços</a>
+        <a href="#diferenciais">Diferenciais</a>
+        <a href="#contato">Contato</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero fade" id="home">
+    <h1>Soluções Tecnológicas para impulsionar seu negócio</h1>
+    <p>A Arvia Tecnologia desenvolve soluções digitais modernas, focadas em inovação, eficiência e crescimento para empresas de todos os tamanhos.</p>
+    <div class="cta-group">
+      <a href="#contato" class="btn">Solicitar orçamento</a>
+      <a href="#servicos" class="btn-sec">Ver serviços</a>
+    </div>
+  </section>
+
+  <!-- SOBRE -->
+  <section class="sobre fade" id="sobre">
+    <h2>Quem somos</h2>
+    <p>A Arvia Tecnologia é especializada em soluções digitais completas: desenvolvimento, suporte e consultoria em TI. Nosso foco é entregar desempenho, segurança e escalabilidade para empresas que querem crescer com tecnologia.</p>
+  </section>
+
+  <!-- SERVIÇOS -->
+  <section class="fade" id="servicos">
+    <h2>Serviços</h2>
+    <p class="section-subtitle">Soluções sob medida para cada etapa da sua presença digital.</p>
+
+    <div class="grid-3">
+      <div class="card">
+        <h3>Desenvolvimento Web</h3>
+        <p>Sites institucionais, landing pages, e sistemas web com performance, SEO e design responsivo.</p>
+        <div class="card-actions">
+          <a href="#contato" class="btn mini">Solicitar proposta</a>
+          <a href="#sobre" class="btn-sec mini">Saiba mais</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Suporte Técnico</h3>
+        <p>Monitoramento, manutenção e otimização de servidores e aplicações para manter seu negócio estável.</p>
+        <div class="card-actions">
+          <a href="#contato" class="btn mini">Falar com especialista</a>
+          <a href="#sobre" class="btn-sec mini">Detalhes</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Consultoria em TI</h3>
+        <p>Diagnóstico, planejamento e implementação de soluções tecnológicas alinhadas aos objetivos da sua empresa.</p>
+        <div class="card-actions">
+          <a href="#contato" class="btn mini">Agendar consultoria</a>
+          <a href="#sobre" class="btn-sec mini">Ver cases</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DIFERENCIAIS -->
+  <section class="sobre fade" id="diferenciais">
+    <h2>Diferenciais</h2>
+    <ul class="diferenciais">
+      <li>Atendimento personalizado e consultivo</li>
+      <li>Soluções modernas e eficientes</li>
+      <li>Compromisso com resultados mensuráveis</li>
+      <li>Equipe qualificada e ágil</li>
+    </ul>
+  </section>
+
+  <!-- CONTATO -->
+  <section class="contato fade" id="contato">
+    <h2>Fale conosco</h2>
+    <p>Preencha o formulário e nossa equipe retornará com a melhor solução para o seu projeto.</p>
+
+    <form onsubmit="enviarFormulario(event)">
+      <input type="text" id="nome" placeholder="Seu nome" required/>
+      <input type="email" id="email" placeholder="Seu e-mail" required/>
+      <textarea id="mensagem" placeholder="Sua mensagem" required></textarea>
+      <button class="btn-submit" type="submit">Enviar mensagem</button>
+    </form>
+
+    <p id="mensagem-sucesso" style="margin-top: 14px; color: var(--verde); display: none;">
+      Mensagem enviada com sucesso! Em breve entraremos em contato.
+    </p>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>© 2025 <span>Arvia Tecnologia</span> | Todos os direitos reservados</p>
+  </footer>
+
+  <script>
+    function enviarFormulario(e) {
+      e.preventDefault();
+      document.getElementById('mensagem-sucesso').style.display = 'block';
+    }
+
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) entry.target.classList.add('show');
+      });
+    }, { threshold: 0.2 });
+
+    document.querySelectorAll('.fade').forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>
